@@ -10,6 +10,10 @@
 <meta name="theme-color" content="#0b1424" media="(prefers-color-scheme: dark)">
 <title>Panel de Recaudación · Formulario Digital Envíos</title>
 <link rel="icon" href="logo-ipue.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Recaudación">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="vendor/fuentes.css">
 <style>
 /* Estilo EDEM · IPUE (edem-frontend/src/lib/theme y el tablero de EDEM): fondo #cdd7e8 con barra lateral blanca flotante
@@ -202,7 +206,7 @@ tbody tr.cl:hover td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 @media(max-width:900px){.dash{flex-direction:column;padding:8px;gap:8px}.side,.plegado .side{position:sticky;top:8px;width:100%;height:auto;flex-direction:row;align-items:center;border-radius:16px}
  .sb-head{border:0;padding:8px 10px}.sb-brand,.sb-head .vr,.sb-toggle,.sb-foot .proto,.sb-foot .bl{display:none}
  nav{flex-direction:row;overflow-x:auto;padding:6px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav .g{display:none}nav a{flex:none}.plegado .nl{display:inline}
- .sb-foot{border:0;padding:6px}.sb-foot button{justify-content:center;width:38px;padding:0}
+ .sb-foot{border:0;padding:6px;grid-template-columns:repeat(2,38px);gap:2px}.sb-foot button{justify-content:center;width:38px;padding:0}
  .mainc{width:100%;min-height:0}.topbar{position:static;padding:14px 16px 12px;flex-wrap:wrap}.uchip .ut{display:none}.uchip{padding:4px}main{padding:16px 16px 40px}
  .g2,.g3{grid-template-columns:minmax(0,1fr)}.aud{grid-template-columns:1fr 1fr}.velo.lado .modal{border-radius:0}.velo.lado .modal-cab{border-radius:0}}
 @media(max-width:600px){h1{font-size:23px}.greet b{font-size:19px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted)}.stack td:empty{display:none}}
@@ -223,7 +227,8 @@ tbody tr.cl:hover td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 </style>
 <script src="tema.js?v=1"></script>
 <script src="inicio.js?v=1"></script>
-<script src="servicio.js?v=1"></script>
+<script src="servicio.js?v=2"></script>
+<script src="instalar.js?v=1"></script>
 </head>
 <body>
 <div class="dash">
@@ -231,7 +236,7 @@ tbody tr.cl:hover td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
  <div class="sb-head"><img src="logo-ipue.png" alt="IPUE"><span class="vr" aria-hidden="true"></span><span class="sb-brand"><b>Recaudación</b><small>Formulario Digital Envíos</small></span></div>
  <button class="sb-toggle" id="plegar" aria-label="Plegar el menú"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
  <nav id="nav" aria-label="Secciones"></nav>
- <div class="sb-foot"><button id="credb" hidden title="Credenciales de acceso de pastores y recaudadores (solo tú, con tu contraseña personal)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg><span class="bl">Credenciales</span></button><button id="salir" title="Cerrar la sesión de este navegador"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span class="nl">Salir</span></button><button id="tema" title="Cambiar entre modo día y noche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="bl" id="temat">Modo noche</span></button><p class="proto">Tesorería IPUE · recaudacion.ipue.app</p></div>
+ <div class="sb-foot"><button id="credb" hidden title="Credenciales de acceso de pastores y recaudadores (solo tú, con tu contraseña personal)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg><span class="bl">Credenciales</span></button><button id="instalar" hidden title="Instalar el panel como app en este ordenador o móvil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M12 7v6M9.5 10.5L12 13l2.5-2.5"/></svg><span class="bl">Instalar como app</span></button><button id="salir" title="Cerrar la sesión de este navegador"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span class="bl">Salir</span></button><button id="tema" title="Cambiar entre modo día y noche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="bl" id="temat">Modo noche</span></button><p class="proto">Panel de Recaudación · tesoreria.ipue.app</p></div>
 </aside>
 <div class="mainc">
  <header class="topbar"><div class="greet"><span>Dios te bendiga.</span><b>Bienvenido: Recaudación General</b></div>
@@ -253,6 +258,6 @@ tbody tr.cl:hover td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
  <p class="eerr" id="eerr" role="alert" hidden></p>
  <p class="epie">¿Eres pastor o recaudador local? Tu formulario está en <a href="https://recaudacion.ipue.app">recaudacion.ipue.app</a>.</p>
 </div></div>
-<script src="panel.js?v=1"></script>
+<script src="panel.js?v=2"></script>
 </body>
 </html>
