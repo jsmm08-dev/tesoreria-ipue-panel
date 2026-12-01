@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesorería IPUE</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="4;url=https://recaudacion.ipue.app/">
+<link rel="icon" href="/logo-ipue.png">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 "Myriad Pro","Source Sans 3",-apple-system,"Segoe UI",Arial,sans-serif;background:#eef2f9;color:#0e1a2c;padding:20px;box-sizing:border-box}
+.c{max-width:440px;background:#fff;border-radius:26px;padding:30px 26px;box-shadow:0 10px 28px -14px rgba(14,87,181,.25);text-align:center}
+img{height:64px}h1{font-size:23px;line-height:1.25;margin:14px 0 8px;color:#06224a}p{margin:0 0 18px;color:#5a6a85}
+a.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(120deg,#2a8ae6 0%,#0a3a82 55%,#06224a 100%);color:#fff;font-weight:600;text-decoration:none}
+small{display:block;margin-top:16px;color:#8094b4;font-size:13px}
+@media (prefers-color-scheme:dark){body{background:#0a1424;color:#e8eef7}.c{background:#0f1e32}h1{color:#c2d8f4}p{color:#9aabc4}}
+</style>
+</head>
+<body>
+<main class="c">
+  <img src="/logo-ipue.png" alt="IPUE">
+  <h1>El Formulario Digital Envíos ahora está en recaudacion.ipue.app</h1>
+  <p>Pastores y recaudadores locales: entren con el mismo usuario y la misma contraseña de siempre.</p>
+  <a class="b" id="ir" href="https://recaudacion.ipue.app/">Ir a recaudacion.ipue.app</a>
+  <small>Tesorería IPUE · Sede Administrativa Nacional</small>
+</main>
+<script>
+// Lleva a la nueva dirección conservando lo que venga detrás (?demo, etc.).
+(function () {
+  var d = 'https://recaudacion.ipue.app/' + location.search + location.hash;
+  document.getElementById('ir').href = d;
+  setTimeout(function () { location.replace(d); }, 1500);
+})();
+</script>
+</body>
+</html>
