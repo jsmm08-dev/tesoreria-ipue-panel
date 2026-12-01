@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxzflk2Cvnf5MFPvW_IYkxIA2kRkysJNYShor3zZHI_mgYHN-vniMP22xgwEj9A98h8/exec';
-  var CLIENTE = '';   // ID de cliente OAuth de Google (Google Cloud › Credenciales › «Panel de Recaudación»).
+  var CLIENTE = '800487685803-e21nfook97trumj7amalp2pvp4i5tr5j.apps.googleusercontent.com';   // Google Cloud › «Tesoreria IPUE» › Google Auth Platform › Clientes. No es secreto.
   var KS = 'panel.sesion';
 
   var SES = null, listo, alListo, resuelto = false;
