@@ -270,7 +270,10 @@ function notificar(o){const c=BYC[o.c],t=textoInc(o);
 // ── Mensajes ────────────────────────────────────────────────────
 const estM=m=>!m.activo?'Archivado':m.desde&&m.desde>HOY?'Programado':m.hasta&&m.hasta<HOY?'Caducado':'Activo';
 const personas=(cods,rol)=>cods.reduce((n,c)=>n+(rol!=='Recaudadores'?1:0)+(rol!=='Pastores'?USERS.filter(u=>u.rol==='Recaudador local'&&u.cods.includes(c)&&u.activo).length:0),0);
-function destDe(a){const E=estC();return a.tipo==='todas'?CONGS.map(c=>c.cod):a.tipo==='dist'?CONGS.filter(c=>a.dists.includes(+c.dist)).map(c=>c.cod):a.tipo==='cong'?a.cods.slice():CONGS.filter(c=>enSeg(c,E[c.cod],a.seg)).map(c=>c.cod)}
+// El estado de las congregaciones (que sale del libro diario) solo hace falta para los segmentos. Al cargar el panel se llama aquí
+// con los mensajes de la hoja, y entonces no debe depender de él.
+function destDe(a){if(a.tipo==='todas')return CONGS.map(c=>c.cod);if(a.tipo==='dist')return CONGS.filter(c=>a.dists.includes(+c.dist)).map(c=>c.cod);if(a.tipo==='cong')return a.cods.slice();
+ const E=estC();return CONGS.filter(c=>enSeg(c,E[c.cod],a.seg)).map(c=>c.cod)}
 function paraTxt(a,n){return a.tipo==='todas'?'Todas las congregaciones':a.tipo==='dist'?(a.dists.length===1?'Distrito '+a.dists[0]:'Distritos '+a.dists.join(', ')):a.tipo==='cong'?(n===1?nomC(a.cods[0]):n+' congregaciones'):'Segmento: '+SEGS[a.seg]+` (${n})`}
 const PLANT=[['','Sin plantilla'],['plazo','Recordatorio de plazo','Recuerde declarar sus ingresos','Bendiciones, hno. {pastor}.\n\nLe recordamos que cada ingreso al fondo nacional se declara en recaudacion.ipue.app como tarde 24 horas después de hacerlo y siempre dentro del mismo mes.\n\nEn {mes} aún no hemos recibido declaraciones de {congregacion} ({codigo}). Si ya hizo ingresos, por favor, declárelos hoy.\n\nRecaudación General · IPUE'],
  ['cierre','Cierre de mes','Cierre de {mes}','Bendiciones, hno. {pastor}.\n\nEl último día de {mes} cerramos el mes en el libro diario. Revise que todos los ingresos de {congregacion} estén declarados y que no quede ninguna incidencia sin responder.\n\nGracias por su fidelidad.\n\nRecaudación General · IPUE'],
@@ -719,6 +722,8 @@ async function cargarDatos(){
   if(ii){const t=String(ii['Tipo']||'').toLowerCase();o.inc={id:ii['ID'],fila:ii._fila,tipo:INC[t]?t:/concepto/.test(t)?'concepto':/mixto/.test(t)?'mixto':'importe',est:INC_K[ii['Estado']]||'abierta',leida:ii['Estado']==='Leída',det:ii['Detalle']||'',txt:ii['Texto enviado']||'',resp:ii['Respuesta']||'',creada:pF(ii['Creada']),notif:pF(ii['Notificada']),hilo:hiloDe(ii,CVX)};o.inc.nuevos=o.inc.hilo.filter(m=>m.de==='cong'&&!m.visto&&m.fila).length;
    if(o.inc.est!=='resuelta'&&o.est==='recibido')o.est='incidencia'}
   return o}).sort((a,b)=>b.f-a.f);
+ // El libro diario y el estado de las congregaciones, listos antes de lo que viene después (los mensajes calculan destinatarios).
+ LIBRO=prepLibro(structuredClone(LIBRO_RAW));ESTC=null;
  // Mensajes y lecturas
  const lec={};lc.forEach(r=>(lec[r['ID mensaje']]??=[]).push(r));const nomU=Object.fromEntries(USERS.map(u=>[u.u,u.n]));
  MSGS=ms.map(r=>{const para=String(r['Para']||'todas').trim(),aud=/^todas$/i.test(para)?{tipo:'todas'}:/^D\d+(\s*,\s*D\d+)*$/i.test(para)?{tipo:'dist',dists:para.split(',').map(x=>+x.trim().slice(1))}:{tipo:'cong',cods:para.split(',').map(x=>x.trim()).filter(Boolean)};
@@ -736,13 +741,13 @@ async function cargarDatos(){
    msg:r['Mensaje']||'',tel:r['Teléfono']||'',correo:r['Correo']||'',diag,bloq:/Bloqueado ahora: sí/.test(r['Diagnóstico'])&&!/^Desbloque/i.test(ac2),est:r['Estado']||'Pendiente',accion:/^desbloquear$/i.test(ac2)?'Desbloqueo pedido: el servicio lo hace en menos de un minuto.':ac2,
    resp:r['Respuesta']||'',resPor:r['Resuelta por']||'',resF:pF(r['Resuelta']),fila:r._fila}}).sort((a,b)=>b.f-a.f);
  const aa=aj.find(r=>String(r['Ajuste']).trim()==='Acceso');AJ={acceso:aa&&/^cerrado$/i.test(String(aa['Valor']).trim())?'Cerrado':'Abierto',fila:aa?aa._fila:null,cambiado:aa?pF(aa['Cambiado']):null,por:aa?aa['Por']||'':''};
- LIBRO=prepLibro(structuredClone(LIBRO_RAW));ESTC=null;CARGADO=new Date()}
+ ESTC=null;CARGADO=new Date()}
 
 // Meses con datos (y el actual) en el selector de la cabecera.
 function pintaMeses(){const s=$('#mes'),hay=new Set(D.map(o=>o.f.getFullYear()*100+o.f.getMonth()+1));hay.add(ANIO*100+HOY.getMonth()+1);
  const L=[...hay].filter(k=>Math.floor(k/100)===ANIO).sort((a,b)=>b-a);s.innerHTML=L.map(k=>`<option value="${k%100}" ${k%100===MES?'selected':''}>${cap(MESES[k%100-1])} ${ANIO}</option>`).join('')}
 
-function pantallaSinDatos(e){ERR0=e||null;$('#mes').hidden=true;const c=e?.code,fix=c==='needs_reauth'?'Tu sesión ha caducado. Vuelve a entrar con tu cuenta de Google.':c==='red'?'No hay conexión con el servicio «Tesorería IPUE». Comprueba internet y pulsa «Reintentar».':!MCP?'Entra con tu cuenta de Google de la IPUE para ver los datos.':'El servicio respondió: '+esc(e?.message||e||'error')+'.';
+function pantallaSinDatos(e){ERR0=e||null;$('#mes').hidden=true;const c=e?.code,fix=c==='needs_reauth'?'Tu sesión ha caducado. Vuelve a entrar con tu cuenta de Google.':c==='red'?'No hay conexión con el servicio «Tesorería IPUE». Comprueba internet y pulsa «Reintentar».':!MCP?'Entra con tu cuenta de Google de la IPUE para ver los datos.':c==='tool_error'?'El servicio respondió: '+esc(e?.message||e||'error')+'.':'El panel no pudo preparar los datos: '+esc(e?.message||e||'error')+'. Es un fallo del propio panel, no del servicio ni de la hoja: avisa a quien lo mantiene.';
  $('#nav').innerHTML='';$('#v').innerHTML=`<div class="card" style="max-width:640px;margin:40px auto;text-align:center;padding:32px"><h1 style="font-size:24px">No se pueden mostrar los datos</h1><p class="lead" style="margin:10px 0 18px">${fix}</p><button class="btn pri" id="reint">Reintentar</button><p class="nota" style="margin:14px 0 0">Los datos están en la hoja «Tesorería IPUE — Base de datos» (Sede Administrativa › Tesorería General › Formulario Digital Envíos).</p></div>`;
  $('#reint').onclick=arrancar}
 // ── Revisión 2026 (libro diario frente a los tres formularios) ──────

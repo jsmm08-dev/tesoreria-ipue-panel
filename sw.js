@@ -4,8 +4,8 @@
  * (este repositorio, que es público): los datos vienen siempre del servicio y no se guardan aquí.
  * Siempre intenta primero la red, para que una versión nueva llegue en cuanto se publica.
  */
-const CACHE = 'panel-v2';
-const BASE = ['./', 'index.html', 'panel.js?v=2', 'servicio.js?v=2', 'inicio.js?v=1', 'tema.js?v=1', 'instalar.js?v=1',
+const CACHE = 'panel-v3';
+const BASE = ['./', 'index.html', 'panel.js?v=3', 'servicio.js?v=2', 'inicio.js?v=1', 'tema.js?v=1', 'instalar.js?v=1',
   'vendor/fuentes.css', 'logo-ipue.png', 'icono-192.png'];
 
 self.addEventListener('install', (e) => {
